@@ -42,10 +42,8 @@ test.describe("Flow Page", () => {
             await expect(page.getByText("Hello World!")).toBeVisible();
         });
     });
-    /**
-    * TODO: this does not work well on CI yet
-    */
-    test.skip("should create and execute a Flow with input", async ({page, context}) => {
+
+    test("should create and execute a Flow with input", async ({page, context}) => {
         await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
         const flowId = `flowId_${testUUID}`;
@@ -57,14 +55,14 @@ test.describe("Flow Page", () => {
 
             await page.getByRole("button", {name: "Create"}).click();
             await page.waitForURL("**/flows/new");
-            await page.getByTestId("monaco-editor-div").getByText("Hello World").isVisible();
+            await page.getByTestId("monaco-editor").getByText("Hello World").isVisible();
 
-            const monacoEditor = page.getByTestId("monaco-editor");
+            const monacoEditor = page.getByTestId("monaco-editor-hidden-synced-textarea");
             await monacoEditor.clear({force: true});
-            await expect(page.getByTestId("monaco-editor-div").getByText("Hello World")).not.toBeVisible();
+            await expect(page.getByTestId("monaco-editor").getByText("Hello World")).not.toBeVisible();
             await monacoEditor.fill(flowYaml, {force: true});
             await page.getByRole("button", {name: "Actions"}).click();
-            await expect(page.getByTestId("monaco-editor-div").getByText(flowId)).toBeVisible();
+            await expect(page.getByTestId("monaco-editor").getByText(flowId)).toBeVisible();
 
             await page.getByRole("button", {name: "Save"}).click();
             await page.getByRole("link", {name: "Overview"}).click();

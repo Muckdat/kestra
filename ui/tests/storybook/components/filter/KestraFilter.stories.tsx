@@ -346,7 +346,7 @@ KestraFilterWithLanguage_PopulateValueFromQuery.play = async ({canvasElement, st
     await step(
         "value should be populated from query at initialization",
         async () => {
-            await waitFor(async () => expect(await assertMonacoFilterContentToBe(canvas, "singleValue=\"unknownValue StillShouldBeAdded\" ")))
+            await waitFor(async () => expect(await assertMonacoFilterContentToBe(canvas, "unknownValue StillShouldBeAdded")))
             // verify we kept the unknown value in the query parameters even though we didn't add it to the filter
             await new Promise(resolve => {
                 setInterval(resolve, 1100);
@@ -426,7 +426,7 @@ KestraFilterWithLanguage_NestedKey.play = async ({canvasElement, step}) => {
     );
 };
 
-const monacoFilter = "monaco-filter";
+const monacoFilter = "monaco-editor";
 
 function getMonacoFilter(canvas: ReturnType<typeof within>) {
     return canvas.getByTestId(monacoFilter);

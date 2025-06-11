@@ -195,7 +195,7 @@ FilterExecutions.play = async ({canvasElement, step}) => {
 const spaceBarKey = "{ }";
 const triggerRefreshButton = "trigger-refresh-button";
 const monacoFilter = "monaco-filter";
-const monacoEditorDiv = "monaco-editor-div";
+const monacoEditorDiv = "monaco-editor";
 
 function getMonacoFilter(canvas) {
     return within(canvas.getByTestId(monacoFilter)).getByTestId(monacoEditorDiv);
